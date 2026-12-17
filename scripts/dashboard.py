@@ -11,19 +11,23 @@ Uso:
 En el repositorio de datos se ejecuta solo con GitHub Actions cada vez que llega un servicio.
 """
 import argparse, base64, datetime as dt, json, pathlib, sys
+from mantenimiento import leer_anulados, duplicados
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 CAMPOS = ['folio', 'fecha', 'prioridad', 'tecnicos', 'cuadrilla', 'zona', 'finca', 'lote', 'sistema', 'danos', 'causas',
           'acciones', 'materiales', 'hinicio', 'hfin', 'duracion_min', 'estado', 'descripcion', 'observaciones', 'creado']
 
 
-def leer(carpeta):
+def leer(carpeta, anulados=None):
     regs, errores = [], []
+    anulados = anulados or {}
     for p in sorted(pathlib.Path(carpeta).rglob('*.json')):
         try:
             d = json.loads(p.read_text(encoding='utf-8'))
         except Exception as e:
             errores.append(f'{p.name}: {e}')
+            continue
+        if str(d.get('folio', '')).upper() in anulados:
             continue
         r = {k: d.get(k) for k in CAMPOS}
         if not r['tecnicos']:
@@ -48,11 +52,13 @@ def main():
     ap.add_argument('--logo', default=str(pathlib.Path(__file__).resolve().parent / 'logo_el_viejo.png'))
     a, _ = ap.parse_known_args()  # tolera argumentos extra (por ejemplo, al correrlo desde Jupyter)
 
-    regs, errores = leer(a.registros)
+    anulados = leer_anulados(pathlib.Path(a.registros).resolve().parent)
+    regs, errores = leer(a.registros, anulados)
+    dups = [[{k: r.get(k) for k in ('folio', 'fecha', 'finca', 'lote', 'danos', 'tecnicos', 'estado', 'creado')} for r in g] for g in duplicados(regs)]
     logo = pathlib.Path(a.logo)
     logo_tag = (f'<img class="logo" alt="El Viejo" src="data:image/png;base64,{base64.b64encode(logo.read_bytes()).decode()}">'
                 if logo.exists() else '')
-    datos = {'r': regs, 'repo': a.repo, 'rama': a.rama, 'generado': dt.datetime.now().strftime('%Y-%m-%d %H:%M')}
+    datos = {'r': regs, 'dups': dups, 'nanul': len(anulados), 'repo': a.repo, 'rama': a.rama, 'generado': dt.datetime.now().strftime('%Y-%m-%d %H:%M')}
     html = PLANTILLA.replace('__LOGO__', logo_tag).replace('__DATOS__', json.dumps(datos, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
     salida = pathlib.Path(a.salida)
     salida.parent.mkdir(parents=True, exist_ok=True)
@@ -135,6 +141,8 @@ a{color:#1f6fb2}
  <div class="card"><h2>Tiempo de reparación</h2><p class="sub">Duración promedio (hora fin − hora inicio) por tipo de daño, en minutos. Solo servicios con ambas horas.</p><div class="chart" id="gDur"></div><p class="com" id="cDur"></p></div>
  <div class="card"><h2>Materiales y repuestos usados</h2><p class="sub">Cantidad total por material y unidad.</p><div class="scroll" style="max-height:360px"><table id="tbMat"><thead></thead><tbody></tbody></table></div></div>
 </section>
+<section class="card" id="secDup"><h2>Posibles duplicados</h2><p class="sub">Servicios con la misma fecha, finca, estación y tipo de daño, guardados con menos de 3 horas de diferencia. Para quitar uno, agregue su folio al archivo <b>anulados.txt</b> del repositorio.</p>
+ <div class="scroll" style="max-height:360px"><table id="tbDup"><thead></thead><tbody></tbody></table></div><p class="com" id="cDup"></p></section>
 <section class="card"><h2>Detalle de servicios</h2><p class="sub">Clic en un encabezado para ordenar.</p>
  <div class="scroll" style="max-height:520px"><table id="tbD"><thead></thead><tbody></tbody></table></div></section>
 </main>
@@ -171,7 +179,7 @@ function filtrar(){const v=Object.fromEntries(FI.map(id=>[id,$(id).value]));
   &&(!v['#fCuad']||r.cuadrilla===v['#fCuad'])&&(!v['#fTec']||(r.tecnicos||[]).includes(v['#fTec']))&&(!v['#fEst']||r.estado===v['#fEst'])&&(!v['#fPri']||r.prioridad===v['#fPri']));
  todo()}
 FI.forEach(id=>$(id).onchange=filtrar);$('#bR').onclick=()=>{FI.forEach(id=>$(id).value='');filtrar()};
-$('#hdr').textContent=R.length+' servicios registrados'+(fechas.length?' · del '+fL(fechas[0])+' al '+fL(fechas[fechas.length-1])+' de '+fechas[fechas.length-1].slice(0,4):'')+' · actualizado '+D.generado;
+$('#hdr').textContent=R.length+' servicios registrados'+(D.nanul?' · '+D.nanul+' anulados':'')+(fechas.length?' · del '+fL(fechas[0])+' al '+fL(fechas[fechas.length-1])+' de '+fechas[fechas.length-1].slice(0,4):'')+' · actualizado '+D.generado;
 $('#pie').textContent='Fuente: registros enviados por la app Reparaciones de Riego'+(D.repo?' al repositorio '+D.repo:'')+'. Días abiertos = días desde la fecha del servicio hasta hoy. Generado el '+D.generado+'.';
 $('#legEst').replaceChildren(...EST.map(e=>el('li',{},el('i',{style:'background:'+COL[e]}),e)));
 
@@ -253,6 +261,11 @@ function kpis(){const n=LS.length,t=LS.filter(r=>r.estado==='Terminado').length,
  const d1=cuenta(LS,r=>r.danos)[0],f1=cuenta(LS,r=>r.finca)[0];
  $('#lead').replaceChildren('Con los filtros actuales hay ',B(n+' servicios'),': '+fm(n?100*t/n:0)+' % terminados y ',B(ab.length+' abiertos'),alta?' ('+alta+' de prioridad alta)':'','. '+(d1?'El daño más frecuente es '+d1[0]+' ('+d1[1]+' veces)':'')+(f1?' y la finca con más servicios es '+f1[0]+' ('+f1[1]+').':''))}
 
+function dupl(){const sec=$('#secDup'),G=(D.dups||[]);if(!G.length){sec.style.display='none';return}sec.style.display='';
+ const t=$('#tbDup');t.tHead.replaceChildren(el('tr',{},...['Grupo','Sugerencia','Folio','Fecha','Finca / sector','Estación','Daño','Técnicos','Estado','Guardado'].map(x=>el('th',{},x))));
+ t.tBodies[0].replaceChildren(...G.flatMap((g,i)=>g.map((r,j)=>el('tr',{},el('td',{class:'n'},String(i+1)),el('td',{},j?el('span',{class:'st Seg'},'Posible duplicado'):el('span',{class:'st Terminado'},'Conservar')),
+  el('td',{},r.folio||''),el('td',{},fL(r.fecha)),el('td',{},r.finca||''),el('td',{},r.lote||''),el('td',{class:'w'},(r.danos||[]).join(', ')),el('td',{class:'w'},(r.tecnicos||[]).join(', ')),el('td',{},r.estado||''),el('td',{},(r.creado||'').replace('T',' ').slice(0,16))))));
+ const n=G.reduce((a,g)=>a+g.length-1,0);com('#cDup',B(G.length+(G.length===1?' grupo':' grupos')),' con '+n+(n===1?' posible duplicado.':' posibles duplicados.')+' Revise cada grupo y, si es repetido, copie el folio marcado como «Posible duplicado» en anulados.txt. El dashboard se actualiza solo al guardar el archivo.')}
 function todo(){$('#nSel').textContent=LS.length+' servicios seleccionados';
  if(!LS.length){['#gSem','#gDan','#gCau','#gAcc','#gFin','#gTec','#gCua','#gSis','#gDur'].forEach(id=>$(id).replaceChildren(el('p',{class:'sub'},'Sin servicios con estos filtros.')));
   ['#cSem','#cDan','#cCau','#cFin','#cDur','#cAb','#cMap'].forEach(id=>$(id).replaceChildren());$('#kpis').replaceChildren();$('#lead').textContent='No hay servicios con estos filtros.';}
@@ -266,7 +279,7 @@ function todo(){$('#nSel').textContent=LS.length+' servicios seleccionados';
  hbar('#gTec',Object.entries(th).map(([k,v])=>[k,v[0]]).sort((a,b)=>b[1]-a[1]),{color:'#1f6fb2',extra:k=>' · '+fm(th[k][1],1)+' h',max:20});
  hbar('#gCua',cuenta(LS,r=>r.cuadrilla),{color:'#002856'});hbar('#gSis',cuenta(LS,r=>r.sistema),{color:'#5b8fc7'});
  dur();}
- abiertos();materiales();mapaServ();
+ abiertos();materiales();mapaServ();dupl();
  detalle();
 }
 const colsD=()=>[['fecha','Fecha','',r=>fL(r.fecha)],['folio','Folio'],['estado','Estado','',r=>stTag(r.estado)],['prioridad','Prioridad','',r=>prTag(r.prioridad)],['zona','Zona'],['finca','Finca / sector'],['lote','Estación'],['sistema','Sistema'],

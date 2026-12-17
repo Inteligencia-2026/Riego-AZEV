@@ -4,6 +4,7 @@ Se ejecuta solo en GitHub Actions cada vez que la app sube un servicio nuevo.
 También se puede correr a mano:  python scripts/consolidar.py
 """
 import csv, json, pathlib
+from mantenimiento import leer_anulados, duplicados
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 SALIDA = RAIZ / 'datos'
@@ -32,12 +33,20 @@ def fila(d, ruta):
 
 
 def main():
-    filas, errores = [], []
+    filas, errores, docs = [], [], []
+    anulados = leer_anulados(RAIZ)
+    excluidos = 0
     for ruta in sorted((RAIZ / 'registros').rglob('*.json')):
         try:
-            filas.append(fila(json.loads(ruta.read_text(encoding='utf-8')), ruta))
+            d = json.loads(ruta.read_text(encoding='utf-8'))
         except Exception as e:  # un archivo dañado no detiene el resto
             errores.append(f'{ruta.name}: {e}')
+            continue
+        if str(d.get('folio', '')).upper() in anulados:
+            excluidos += 1
+            continue
+        filas.append(fila(d, ruta))
+        docs.append(d)
     filas.sort(key=lambda f: (f['fecha'], f['folio']))
     SALIDA.mkdir(exist_ok=True)
     with open(SALIDA / 'reparaciones.csv', 'w', newline='', encoding='utf-8-sig') as fh:
@@ -49,7 +58,16 @@ def main():
              for f in filas if f['lat'] != '' and f['lon'] != '']
     (SALIDA / 'reparaciones.geojson').write_text(
         json.dumps({'type': 'FeatureCollection', 'features': feats}, ensure_ascii=False, indent=1), encoding='utf-8')
-    print(f'{len(filas)} registros, {len(feats)} con GPS')
+    grupos = duplicados(docs)
+    with open(SALIDA / 'posibles_duplicados.csv', 'w', newline='', encoding='utf-8-sig') as fh:
+        w = csv.writer(fh)
+        w.writerow(['grupo', 'sugerencia', 'folio', 'fecha', 'finca', 'lote', 'danos', 'tecnico', 'estado', 'creado'])
+        for i, g in enumerate(grupos, 1):
+            for j, d in enumerate(g):
+                w.writerow([i, 'conservar' if j == 0 else 'posible duplicado: anular', d.get('folio'), d.get('fecha'), d.get('finca'),
+                            d.get('lote'), '; '.join(d.get('danos') or []), d.get('tecnico') or ', '.join(d.get('tecnicos') or []),
+                            d.get('estado'), d.get('creado')])
+    print(f'{len(filas)} registros, {len(feats)} con GPS, {excluidos} anulados, {len(grupos)} grupos de posibles duplicados')
     for e in errores:
         print('ERROR', e)
 
