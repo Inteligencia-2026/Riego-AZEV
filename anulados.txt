@@ -1,0 +1,4 @@
+# Servicios anulados: escriba un folio por línea para sacarlo de la tabla, la capa y el dashboard.
+# El archivo del registro y sus fotos no se borran; quedan en el repositorio como respaldo.
+# Puede agregar el motivo después de un #. Ejemplo:
+# RR-20261216-A1B2C3   # repetido, se guardó dos veces
