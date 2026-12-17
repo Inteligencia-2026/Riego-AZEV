@@ -1,7 +1,7 @@
 name: Consolidar registros
 on:
   push:
-    paths: ['registros/**']
+    paths: ['registros/**', 'anulados.txt']
   workflow_dispatch:
 permissions:
   contents: write
