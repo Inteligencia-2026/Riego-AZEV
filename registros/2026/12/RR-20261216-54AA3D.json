@@ -1,0 +1,37 @@
+{
+  "folio": "RR-20261216-54AA3D",
+  "id": "54aa3dcc-8e22-4b8a-9f23-28605360226d",
+  "creado": "2026-12-17T01:56:07.385Z",
+  "enviado": "2026-12-17T14:11:06.936Z",
+  "dispositivo": "DEV-69528C",
+  "version": "1.6.0",
+  "fecha": "2026-12-16",
+  "prioridad": "Alta",
+  "cuadrilla": "Mecánico",
+  "zona": "Zona 2",
+  "finca": "GRAMITA",
+  "lote": "7226",
+  "sistema": "Gravedad / surcos",
+  "descripcion": "",
+  "hinicio": "03:15",
+  "hfin": "04:54",
+  "estado": "Terminado",
+  "observaciones": "",
+  "danos": [
+    "Bomba o motor"
+  ],
+  "causas": [
+    "Desconocida"
+  ],
+  "acciones": [
+    "Limpieza de filtro"
+  ],
+  "tecnicos": [
+    "Jean Carlos Villareal"
+  ],
+  "tecnico": "Jean Carlos Villareal",
+  "materiales": [],
+  "duracion_min": 99,
+  "gps": null,
+  "fotos": []
+}
