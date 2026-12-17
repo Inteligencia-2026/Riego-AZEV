@@ -1,0 +1,2 @@
+﻿folio,fecha,prioridad,tecnico,cuadrilla,zona,finca,lote,sistema,lat,lon,precision_m,danos,causas,descripcion,acciones,hinicio,hfin,duracion_min,estado,materiales,observaciones,n_fotos,carpeta_fotos,creado,enviado,dispositivo,version,id,archivo
+RR-20261216-54AA3D,2026-12-16,Alta,Jean Carlos Villareal,Mecánico,Zona 2,GRAMITA,7226,Gravedad / surcos,,,,Bomba o motor,Desconocida,,Limpieza de filtro,03:15,04:54,99,Terminado,,,0,,2026-12-17T01:56:07.385Z,2026-12-17T14:11:06.936Z,DEV-69528C,1.6.0,54aa3dcc-8e22-4b8a-9f23-28605360226d,registros/2026/12/RR-20261216-54AA3D.json
