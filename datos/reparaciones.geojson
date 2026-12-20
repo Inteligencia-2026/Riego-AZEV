@@ -86,6 +86,46 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
+     -85.464927,
+     10.4394377
+    ]
+   },
+   "properties": {
+    "folio": "RR-20261219-BDF070",
+    "fecha": "2026-12-19",
+    "prioridad": "Alta",
+    "tecnico": "Santos Bonilla Cheves, Willy Chaves Lara",
+    "cuadrilla": "",
+    "zona": "Zona 2",
+    "finca": "LAGARTA",
+    "lote": "7208",
+    "sistema": "Pivote central",
+    "precision_m": 59,
+    "danos": "Conexión o accesorio",
+    "causas": "Otra",
+    "descripcion": "Posible daño, golpe con cuadra ciclo o se le enrredo la manguera qué usan para lavar el cuadraciclo y al jalarla se quebró  el tubo de 2\" con válvula de aire",
+    "acciones": "",
+    "hinicio": "06:20",
+    "hfin": "06:50",
+    "duracion_min": 30,
+    "estado": "Terminado",
+    "materiales": "Unión / acople 1 unid",
+    "observaciones": "Se le instaló 1 unión lisa de 2\" pvc",
+    "n_fotos": 2,
+    "carpeta_fotos": "fotos/2026/12/RR-20261219-BDF070",
+    "creado": "2026-12-20T12:42:47.050Z",
+    "enviado": "2026-12-20T12:43:00.177Z",
+    "dispositivo": "DEV-0F260C",
+    "version": "1.9.6",
+    "id": "bdf0707f-944f-4490-8377-c9f4b307555c",
+    "archivo": "registros/2026/12/RR-20261219-BDF070.json"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
      -85.4951877,
      10.3863724
     ]
