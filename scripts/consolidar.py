@@ -8,7 +8,7 @@ from mantenimiento import leer_anulados, duplicados
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 SALIDA = RAIZ / 'datos'
-COLS = ['folio', 'fecha', 'prioridad', 'tecnico', 'cuadrilla', 'zona', 'finca', 'lote', 'sistema',
+COLS = ['folio', 'fecha', 'prioridad', 'tecnico', 'cuadrilla', 'zona', 'finca', 'lote', 'motor', 'sistema',
         'lat', 'lon', 'precision_m', 'danos', 'causas', 'descripcion', 'acciones', 'hinicio', 'hfin',
         'duracion_min', 'estado', 'materiales', 'observaciones', 'n_fotos', 'carpeta_fotos',
         'creado', 'enviado', 'dispositivo', 'version', 'id', 'archivo']
