@@ -11,6 +11,7 @@ concurrency:
   group: consolidar
   cancel-in-progress: false
 jobs:
+  # 1) Tabla, capa y dashboard en la carpeta datos/ (no depende de Pages)
   consolidar:
     runs-on: ubuntu-latest
     steps:
@@ -20,7 +21,7 @@ jobs:
           python-version: '3.12'
       - run: python scripts/consolidar.py
       - run: python scripts/dashboard.py --repo ${{ github.repository }} --rama ${{ github.ref_name }}
-      - name: Guardar tabla y capa
+      - name: Guardar tabla, capa y dashboard
         run: |
           git config user.name "consolidador-riego"
           git config user.email "actions@users.noreply.github.com"
@@ -29,18 +30,22 @@ jobs:
             git commit -m "Actualizar tabla, capa y dashboard"
             for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
           fi
-      # Publica solo el dashboard en GitHub Pages (enlace fijo que se actualiza solo)
       - name: Preparar página
         run: |
           mkdir -p _sitio
           cp datos/dashboard.html _sitio/index.html
           touch _sitio/.nojekyll
-      - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _sitio
-      - id: publicar
-        uses: actions/deploy-pages@v4
+
+  # 2) Enlace fijo en GitHub Pages. Si Pages no está activado, solo falla este paso.
+  publicar:
+    needs: consolidar
+    runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.publicar.outputs.page_url }}
+    steps:
+      - id: publicar
+        uses: actions/deploy-pages@v4
