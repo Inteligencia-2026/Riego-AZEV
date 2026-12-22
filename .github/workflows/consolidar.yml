@@ -5,6 +5,8 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  pages: write
+  id-token: write
 concurrency:
   group: consolidar
   cancel-in-progress: false
@@ -23,6 +25,22 @@ jobs:
           git config user.name "consolidador-riego"
           git config user.email "actions@users.noreply.github.com"
           git add datos/
-          git diff --cached --quiet && exit 0
-          git commit -m "Actualizar tabla, capa y dashboard"
-          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
+          if ! git diff --cached --quiet; then
+            git commit -m "Actualizar tabla, capa y dashboard"
+            for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
+          fi
+      # Publica solo el dashboard en GitHub Pages (enlace fijo que se actualiza solo)
+      - name: Preparar página
+        run: |
+          mkdir -p _sitio
+          cp datos/dashboard.html _sitio/index.html
+          touch _sitio/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _sitio
+      - id: publicar
+        uses: actions/deploy-pages@v4
+    environment:
+      name: github-pages
+      url: ${{ steps.publicar.outputs.page_url }}
