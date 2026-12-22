@@ -1,0 +1,81 @@
+{
+  "folio": "RR-20261222-D6E4FC",
+  "id": "d6e4fc5c-5fed-4d04-827d-f9bc7ad919b8",
+  "creado": "2026-12-22T23:15:23.403Z",
+  "enviado": "2026-12-22T23:15:27.163Z",
+  "dispositivo": "DEV-0F260C",
+  "version": "1.9.6",
+  "fecha": "2026-12-22",
+  "prioridad": "Alta",
+  "cuadrilla": "Infraestructura",
+  "zona": "Zona 1",
+  "finca": "ESPRIELLA",
+  "lote": "9076",
+  "motor": "",
+  "sistema": "Gravedad / surcos",
+  "descripcion": "Tubería de 3 pulgadas, majada x un tractor llantas (con señal)",
+  "hinicio": "22:20",
+  "hfin": "16:30",
+  "estado": "Terminado",
+  "observaciones": "1 unión de empaque de 6\"\n1 Reducción de 6 x 4  pvc",
+  "danos": [
+    "Tubería rota"
+  ],
+  "causas": [
+    "Otra"
+  ],
+  "acciones": [
+    "Cambio de tubería"
+  ],
+  "tecnicos": [
+    "Adonay Jesus Moraga Chaves",
+    "Jose Francisco Duarte Marchena",
+    "Santos Bonilla Cheves",
+    "Willy Chaves Lara"
+  ],
+  "tecnico": "Adonay Jesus Moraga Chaves, Jose Francisco Duarte Marchena, Santos Bonilla Cheves, Willy Chaves Lara",
+  "materiales": [
+    {
+      "material": "Codo",
+      "cantidad": null,
+      "unidad": "unid"
+    },
+    {
+      "material": "Codo",
+      "cantidad": null,
+      "unidad": "unid"
+    },
+    {
+      "material": "Tee",
+      "cantidad": null,
+      "unidad": "unid"
+    },
+    {
+      "material": "Tubo PVC",
+      "cantidad": null,
+      "unidad": "unid"
+    },
+    {
+      "material": "Unión / acople",
+      "cantidad": null,
+      "unidad": "unid"
+    },
+    {
+      "material": "Otro",
+      "cantidad": null,
+      "unidad": "unid"
+    }
+  ],
+  "duracion_min": 1090,
+  "gps": {
+    "lat": 10.3902975,
+    "lon": -85.4996278,
+    "prec": 104.0999984741211
+  },
+  "fotos": [
+    {
+      "tipo": "Antes",
+      "ruta": "fotos/2026/12/RR-20261222-D6E4FC/antes_1.jpg"
+    }
+  ]
+}
