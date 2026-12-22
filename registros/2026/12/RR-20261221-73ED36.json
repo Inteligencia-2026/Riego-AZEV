@@ -1,0 +1,56 @@
+{
+  "folio": "RR-20261221-73ED36",
+  "id": "73ed36a9-218a-401d-98b4-706e3145c126",
+  "creado": "2026-12-21T15:45:47.736Z",
+  "enviado": "2026-12-22T16:24:12.122Z",
+  "dispositivo": "DEV-0F260C",
+  "version": "1.9.6",
+  "fecha": "2026-12-21",
+  "prioridad": "Alta",
+  "cuadrilla": "Infraestructura",
+  "zona": "Zona 2",
+  "finca": "GUABAL",
+  "lote": "7261",
+  "motor": "",
+  "sistema": "Gravedad / surcos",
+  "descripcion": "Hidrante de 10\" dañado x chapulin con rastra. Estaba marcado",
+  "hinicio": "07:05",
+  "hfin": "09:42",
+  "estado": "Terminado",
+  "observaciones": "Perdida total de hidrante",
+  "danos": [
+    "Hidrante"
+  ],
+  "causas": [
+    "Otra"
+  ],
+  "acciones": [],
+  "tecnicos": [
+    "Adonay Jesus Moraga Chaves",
+    "Jose Francisco Duarte Marchena"
+  ],
+  "tecnico": "Adonay Jesus Moraga Chaves, Jose Francisco Duarte Marchena",
+  "materiales": [
+    {
+      "material": "Hidrantes",
+      "cantidad": 1,
+      "unidad": "unid"
+    }
+  ],
+  "duracion_min": 157,
+  "gps": {
+    "lat": 10.418209,
+    "lon": -85.4080896,
+    "prec": 30.64900016784668
+  },
+  "fotos": [
+    {
+      "tipo": "Antes",
+      "ruta": "fotos/2026/12/RR-20261221-73ED36/antes_1.jpg"
+    },
+    {
+      "tipo": "Después",
+      "ruta": "fotos/2026/12/RR-20261221-73ED36/despues_2.jpg"
+    }
+  ]
+}
