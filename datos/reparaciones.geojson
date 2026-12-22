@@ -205,6 +205,47 @@
     "id": "73ed36a9-218a-401d-98b4-706e3145c126",
     "archivo": "registros/2026/12/RR-20261221-73ED36.json"
    }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -85.4996278,
+     10.3902975
+    ]
+   },
+   "properties": {
+    "folio": "RR-20261222-D6E4FC",
+    "fecha": "2026-12-22",
+    "prioridad": "Alta",
+    "tecnico": "Adonay Jesus Moraga Chaves, Jose Francisco Duarte Marchena, Santos Bonilla Cheves, Willy Chaves Lara",
+    "cuadrilla": "Infraestructura",
+    "zona": "Zona 1",
+    "finca": "ESPRIELLA",
+    "lote": "9076",
+    "motor": "",
+    "sistema": "Gravedad / surcos",
+    "precision_m": 104,
+    "danos": "Tubería rota",
+    "causas": "Otra",
+    "descripcion": "Tubería de 3 pulgadas, majada x un tractor llantas (con señal)",
+    "acciones": "Cambio de tubería",
+    "hinicio": "22:20",
+    "hfin": "16:30",
+    "duracion_min": 1090,
+    "estado": "Terminado",
+    "materiales": "Codo  unid; Codo  unid; Tee  unid; Tubo PVC  unid; Unión / acople  unid; Otro  unid",
+    "observaciones": "1 unión de empaque de 6\"\n1 Reducción de 6 x 4  pvc",
+    "n_fotos": 1,
+    "carpeta_fotos": "fotos/2026/12/RR-20261222-D6E4FC",
+    "creado": "2026-12-22T23:15:23.403Z",
+    "enviado": "2026-12-22T23:15:27.163Z",
+    "dispositivo": "DEV-0F260C",
+    "version": "1.9.6",
+    "id": "d6e4fc5c-5fed-4d04-827d-f9bc7ad919b8",
+    "archivo": "registros/2026/12/RR-20261222-D6E4FC.json"
+   }
   }
  ]
 }
