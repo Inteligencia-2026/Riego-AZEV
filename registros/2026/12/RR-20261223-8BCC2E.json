@@ -1,0 +1,56 @@
+{
+  "folio": "RR-20261223-8BCC2E",
+  "id": "8bcc2ee6-b673-4575-bdbd-bc0fe81a00de",
+  "creado": "2026-12-23T20:48:55.311Z",
+  "enviado": "2026-12-29T15:33:39.224Z",
+  "dispositivo": "DEV-705C6B",
+  "version": "1.9.6",
+  "fecha": "2026-12-23",
+  "prioridad": "Alta",
+  "cuadrilla": "Eléctrico",
+  "zona": "Zona 1",
+  "finca": "ESPRIELLA",
+  "lote": "9075",
+  "motor": "131-27",
+  "sistema": "Estación de bombeo",
+  "descripcion": "Se doñó cojinete del motor",
+  "hinicio": "12:50",
+  "hfin": "14:47",
+  "estado": "Requiere seguimiento",
+  "observaciones": "Cambio de motor estación 9075(131-140)",
+  "danos": [
+    "Bomba o motor"
+  ],
+  "causas": [
+    "Falla Mecánica"
+  ],
+  "acciones": [],
+  "tecnicos": [
+    "Elier David Carrillo Reyes",
+    "Hilder Gutierrez Jaen"
+  ],
+  "tecnico": "Elier David Carrillo Reyes, Hilder Gutierrez Jaen",
+  "materiales": [
+    {
+      "material": "Otro",
+      "cantidad": 1,
+      "unidad": "kg"
+    }
+  ],
+  "duracion_min": 117,
+  "gps": {
+    "lat": 10.3913559,
+    "lon": -85.5007613,
+    "prec": 9.640999794006348
+  },
+  "fotos": [
+    {
+      "tipo": "Antes",
+      "ruta": "fotos/2026/12/RR-20261223-8BCC2E/antes_1.jpg"
+    },
+    {
+      "tipo": "Después",
+      "ruta": "fotos/2026/12/RR-20261223-8BCC2E/despues_2.jpg"
+    }
+  ]
+}
