@@ -1,0 +1,43 @@
+{
+  "folio": "RR-20261223-175742",
+  "id": "17574257-ae9e-496c-8a46-3193231750ae",
+  "creado": "2026-12-23T13:50:16.690Z",
+  "enviado": "2026-12-29T15:33:32.172Z",
+  "dispositivo": "DEV-705C6B",
+  "version": "1.9.6",
+  "fecha": "2026-12-23",
+  "prioridad": "Alta",
+  "cuadrilla": "Eléctrico",
+  "zona": "Zona 5",
+  "finca": "JOBO",
+  "lote": "6007",
+  "motor": "MD-Jobo",
+  "sistema": "Estación de bombeo",
+  "descripcion": "Piedra dentro del impulsor de la bomba",
+  "hinicio": "07:48",
+  "hfin": "10:00",
+  "estado": "Terminado",
+  "observaciones": "Limpieza de foza de bombeo",
+  "danos": [
+    "Bomba o motor"
+  ],
+  "causas": [
+    "Falla Mecánica"
+  ],
+  "acciones": [],
+  "tecnicos": [
+    "Elier David Carrillo Reyes",
+    "Hilder Gutierrez Jaen"
+  ],
+  "tecnico": "Elier David Carrillo Reyes, Hilder Gutierrez Jaen",
+  "materiales": [
+    {
+      "material": "Otro",
+      "cantidad": 1,
+      "unidad": "unid"
+    }
+  ],
+  "duracion_min": 132,
+  "gps": null,
+  "fotos": []
+}
