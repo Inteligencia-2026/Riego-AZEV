@@ -1,0 +1,59 @@
+{
+  "folio": "RR-20261230-906B7D",
+  "id": "906b7dc8-baf5-478b-af92-afece850ae59",
+  "creado": "2026-12-30T16:45:29.054Z",
+  "enviado": "2026-12-30T16:45:33.973Z",
+  "dispositivo": "DEV-705C6B",
+  "version": "1.9.6",
+  "fecha": "2026-12-30",
+  "prioridad": "Alta",
+  "cuadrilla": "",
+  "zona": "Zona 2",
+  "finca": "RIO VIEJO",
+  "lote": "7249",
+  "motor": "132-03",
+  "sistema": "Pivote central",
+  "descripcion": "Daño en flexible de Union de span",
+  "hinicio": "08:40",
+  "hfin": "00:00",
+  "estado": "Terminado",
+  "observaciones": "Cambio por deterioro",
+  "danos": [
+    "Estructura de pivote"
+  ],
+  "causas": [
+    "Falla Mecánica"
+  ],
+  "acciones": [
+    "Cambio de aspersor"
+  ],
+  "tecnicos": [
+    "Elier David Carrillo Reyes",
+    "Henry Alberto Gutierrez Cabalceta",
+    "Keyler Vega Gutierrez"
+  ],
+  "tecnico": "Elier David Carrillo Reyes, Henry Alberto Gutierrez Cabalceta, Keyler Vega Gutierrez",
+  "materiales": [
+    {
+      "material": "Empaque",
+      "cantidad": 4,
+      "unidad": "unid"
+    }
+  ],
+  "duracion_min": 920,
+  "gps": {
+    "lat": 10.4242891,
+    "lon": -85.4448185,
+    "prec": 4.3429999351501465
+  },
+  "fotos": [
+    {
+      "tipo": "Antes",
+      "ruta": "fotos/2026/12/RR-20261230-906B7D/antes_1.jpg"
+    },
+    {
+      "tipo": "Después",
+      "ruta": "fotos/2026/12/RR-20261230-906B7D/despues_2.jpg"
+    }
+  ]
+}
