@@ -246,6 +246,88 @@
     "id": "d6e4fc5c-5fed-4d04-827d-f9bc7ad919b8",
     "archivo": "registros/2026/12/RR-20261222-D6E4FC.json"
    }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -85.5007613,
+     10.3913559
+    ]
+   },
+   "properties": {
+    "folio": "RR-20261223-8BCC2E",
+    "fecha": "2026-12-23",
+    "prioridad": "Alta",
+    "tecnico": "Elier David Carrillo Reyes, Hilder Gutierrez Jaen",
+    "cuadrilla": "Eléctrico",
+    "zona": "Zona 1",
+    "finca": "ESPRIELLA",
+    "lote": "9075",
+    "motor": "131-27",
+    "sistema": "Estación de bombeo",
+    "precision_m": 10,
+    "danos": "Bomba o motor",
+    "causas": "Falla Mecánica",
+    "descripcion": "Se doñó cojinete del motor",
+    "acciones": "",
+    "hinicio": "12:50",
+    "hfin": "14:47",
+    "duracion_min": 117,
+    "estado": "Requiere seguimiento",
+    "materiales": "Otro 1 kg",
+    "observaciones": "Cambio de motor estación 9075(131-140)",
+    "n_fotos": 2,
+    "carpeta_fotos": "fotos/2026/12/RR-20261223-8BCC2E",
+    "creado": "2026-12-23T20:48:55.311Z",
+    "enviado": "2026-12-29T15:33:39.224Z",
+    "dispositivo": "DEV-705C6B",
+    "version": "1.9.6",
+    "id": "8bcc2ee6-b673-4575-bdbd-bc0fe81a00de",
+    "archivo": "registros/2026/12/RR-20261223-8BCC2E.json"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -85.4448185,
+     10.4242891
+    ]
+   },
+   "properties": {
+    "folio": "RR-20261230-906B7D",
+    "fecha": "2026-12-30",
+    "prioridad": "Alta",
+    "tecnico": "Elier David Carrillo Reyes, Henry Alberto Gutierrez Cabalceta, Keyler Vega Gutierrez",
+    "cuadrilla": "",
+    "zona": "Zona 2",
+    "finca": "RIO VIEJO",
+    "lote": "7249",
+    "motor": "132-03",
+    "sistema": "Pivote central",
+    "precision_m": 4,
+    "danos": "Estructura de pivote",
+    "causas": "Falla Mecánica",
+    "descripcion": "Daño en flexible de Union de span",
+    "acciones": "Cambio de aspersor",
+    "hinicio": "08:40",
+    "hfin": "00:00",
+    "duracion_min": 920,
+    "estado": "Terminado",
+    "materiales": "Empaque 4 unid",
+    "observaciones": "Cambio por deterioro",
+    "n_fotos": 2,
+    "carpeta_fotos": "fotos/2026/12/RR-20261230-906B7D",
+    "creado": "2026-12-30T16:45:29.054Z",
+    "enviado": "2026-12-30T16:45:33.973Z",
+    "dispositivo": "DEV-705C6B",
+    "version": "1.9.6",
+    "id": "906b7dc8-baf5-478b-af92-afece850ae59",
+    "archivo": "registros/2026/12/RR-20261230-906B7D.json"
+   }
   }
  ]
 }
