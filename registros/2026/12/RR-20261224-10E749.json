@@ -1,0 +1,59 @@
+{
+  "folio": "RR-20261224-10E749",
+  "id": "10e74939-3dd7-41da-9228-42fc884ef7d0",
+  "creado": "2026-12-24T22:35:38.720Z",
+  "enviado": "2027-01-02T14:03:16.892Z",
+  "dispositivo": "DEV-0F260C",
+  "version": "1.9.6",
+  "fecha": "2026-12-24",
+  "prioridad": "Alta",
+  "cuadrilla": "Infraestructura",
+  "zona": "Zona 1",
+  "finca": "LAGUNA",
+  "lote": "9033",
+  "motor": "",
+  "sistema": "Gravedad / surcos",
+  "descripcion": "Silleta de 8\" de hierro, dañada fin de vida útil",
+  "hinicio": "15:15",
+  "hfin": "16:32",
+  "estado": "Terminado",
+  "observaciones": "Tornillo y tapa de hidrante dañada",
+  "danos": [
+    "Hidrante"
+  ],
+  "causas": [
+    "Daño Estructural"
+  ],
+  "acciones": [
+    "Unión / reparación de fuga"
+  ],
+  "tecnicos": [
+    "Jose Francisco Duarte Marchena",
+    "Santos Bonilla Cheves",
+    "Willy Chaves Lara"
+  ],
+  "tecnico": "Jose Francisco Duarte Marchena, Santos Bonilla Cheves, Willy Chaves Lara",
+  "materiales": [
+    {
+      "material": "Abrazadera",
+      "cantidad": 1,
+      "unidad": "unid"
+    }
+  ],
+  "duracion_min": 77,
+  "gps": {
+    "lat": 10.4208626,
+    "lon": -85.4352405,
+    "prec": 6.122000217437744
+  },
+  "fotos": [
+    {
+      "tipo": "Después",
+      "ruta": "fotos/2026/12/RR-20261224-10E749/despues_1.jpg"
+    },
+    {
+      "tipo": "Antes",
+      "ruta": "fotos/2026/12/RR-20261224-10E749/antes_2.jpg"
+    }
+  ]
+}
