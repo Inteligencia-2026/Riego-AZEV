@@ -293,6 +293,47 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
+     -85.4352405,
+     10.4208626
+    ]
+   },
+   "properties": {
+    "folio": "RR-20261224-10E749",
+    "fecha": "2026-12-24",
+    "prioridad": "Alta",
+    "tecnico": "Jose Francisco Duarte Marchena, Santos Bonilla Cheves, Willy Chaves Lara",
+    "cuadrilla": "Infraestructura",
+    "zona": "Zona 1",
+    "finca": "LAGUNA",
+    "lote": "9033",
+    "motor": "",
+    "sistema": "Gravedad / surcos",
+    "precision_m": 6,
+    "danos": "Hidrante",
+    "causas": "Daño Estructural",
+    "descripcion": "Silleta de 8\" de hierro, dañada fin de vida útil",
+    "acciones": "Unión / reparación de fuga",
+    "hinicio": "15:15",
+    "hfin": "16:32",
+    "duracion_min": 77,
+    "estado": "Terminado",
+    "materiales": "Abrazadera 1 unid",
+    "observaciones": "Tornillo y tapa de hidrante dañada",
+    "n_fotos": 2,
+    "carpeta_fotos": "fotos/2026/12/RR-20261224-10E749",
+    "creado": "2026-12-24T22:35:38.720Z",
+    "enviado": "2027-01-02T14:03:16.892Z",
+    "dispositivo": "DEV-0F260C",
+    "version": "1.9.6",
+    "id": "10e74939-3dd7-41da-9228-42fc884ef7d0",
+    "archivo": "registros/2026/12/RR-20261224-10E749.json"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
      -85.4448185,
      10.4242891
     ]
